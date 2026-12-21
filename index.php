@@ -226,6 +226,46 @@
     outline-offset: -2px;
   }
 
+  /* Unrated capability cards: subtle dashed state until a rating is chosen */
+  .capability-slider-item.unrated {
+    border-style: dashed;
+  }
+
+  .capability-slider-item.unrated .capability-name {
+    color: #777;
+  }
+
+  /* Per-domain progress badge on the tab buttons.
+     Absolutely positioned inside the button's top-right corner so it adds
+     no width to the tab - keeps all domain tabs on a single row.
+     Button top padding is nudged up to give the badge a clear band
+     above the title text. */
+  .tab .tablinks {
+    position: relative;
+    padding-top: 1.2rem;
+  }
+
+  .tab-progress {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 700;
+    background: #1f1f1f;
+    color: #9ec7fc;
+    padding: 0.05rem 0.35rem;
+    border-radius: 8px;
+    border: 1px solid #444;
+    white-space: nowrap;
+  }
+
+  .tab-progress.complete {
+    background: #2aaa04;
+    color: #fff;
+    border-color: #2aaa04;
+  }
+
   /* Responsive: Adjust columns on smaller screens */
   @media (max-width: 1400px) {
     .capability-slider-grid {
@@ -680,7 +720,7 @@ while( $i < 9) {
 
   $controlId = "control" . $qnum . "-" . $i;
 
-  print '<div class="capability-slider-item">';
+  print '<div class="capability-slider-item unrated">';
   print '<div class="capability-name">' . $json[$area][$i] . $itemSummary . '</div>';
   renderSegmentedControl($controlId, $json[$area][$i]);
   print '</div>'. "\n";
@@ -720,7 +760,7 @@ if ($hasSubdomains && isset($json[$area]['section_2_source'])) {
 
 			$controlId = "control" . $subQnum . "-" . $j;
 
-			print '<div class="capability-slider-item">';
+			print '<div class="capability-slider-item unrated">';
 			print '<div class="capability-name">' . $json[$subdomainKey][$j] . $itemSummary . '</div>';
 			renderSegmentedControl($controlId, $json[$subdomainKey][$j]);
 			print '</div>'. "\n";
@@ -857,10 +897,11 @@ foreach ($controls as $control) {
 		$subtitle = '<br><span style="font-size: 0.75rem; font-weight: 400; color: #9ec7fc; opacity: 0.8;">' . $json[$control]['subtitle'] . '</span>';
 	}
 
+  $tabProgress = '<span class="tab-progress" id="tab-progress-' . $control . '"></span>';
   if ($first < 2) {
-	  print '<button class="tablinks" onclick="openCity(event, \'' . $control . '\')" id="defaultOpen">' . $title . $badge . $subtitle .'</button>';
+	  print '<button class="tablinks" onclick="openCity(event, \'' . $control . '\')" id="defaultOpen">' . $title . $tabProgress . $badge . $subtitle .'</button>';
   } else {
-	  print '<button class="tablinks" onclick="openCity(event, \'' . $control . '\')">' . $title . $badge . $subtitle .'</button>';
+	  print '<button class="tablinks" onclick="openCity(event, \'' . $control . '\')">' . $title . $tabProgress . $badge . $subtitle .'</button>';
 
   }
 $first++;
@@ -869,7 +910,7 @@ $first++;
 
 </div>
 </div>
-<form action="results.php">
+<form action="results.php" onsubmit="return confirmSubmission();">
 
 <?php
 // Get LOB from URL parameter and pass it as hidden input
@@ -970,33 +1011,70 @@ function openCity(evt, cityName) {
 
 // Handle segmented control selection
 function handleSegmentChange(radio) {
+  // Toggle the card's unrated state (dashed border / dimmed name) as ratings change
+  const card = radio.closest('.capability-slider-item');
+  if (card) {
+    card.classList.toggle('unrated', parseInt(radio.value) === 0);
+  }
   updateProgressIndicator();
 }
 
-// Update progress counter in header
-function updateProgressIndicator() {
+// Count rated vs total capabilities from the checked segmented-control radios
+function getRatingCounts() {
   const checked = document.querySelectorAll('input.maturity-seg[type="radio"]:checked');
-  const totalCapabilities = checked.length;
-
-  // Count how many capabilities are rated above "No Capability"
   let ratedCount = 0;
   checked.forEach(radio => {
     if (parseInt(radio.value) > 0) {
       ratedCount++;
     }
   });
+  return { rated: ratedCount, total: checked.length };
+}
+
+// Update the global progress counter and the per-domain tab badges
+function updateProgressIndicator() {
+  const counts = getRatingCounts();
 
   // Update the counter in the header
   const ratedCountElement = document.getElementById('ratedCount');
   const totalCountElement = document.getElementById('totalCount');
 
   if (ratedCountElement) {
-    ratedCountElement.textContent = ratedCount;
+    ratedCountElement.textContent = counts.rated;
   }
 
   if (totalCountElement) {
-    totalCountElement.textContent = totalCapabilities;
+    totalCountElement.textContent = counts.total;
   }
+
+  // Per-domain progress badges on the tab buttons
+  document.querySelectorAll('.tabcontent').forEach(tab => {
+    const checked = tab.querySelectorAll('input.maturity-seg[type="radio"]:checked');
+    if (checked.length === 0) return;
+    let domainRated = 0;
+    checked.forEach(radio => {
+      if (parseInt(radio.value) > 0) {
+        domainRated++;
+      }
+    });
+    const badge = document.getElementById('tab-progress-' + tab.id);
+    if (badge) {
+      badge.textContent = domainRated + '/' + checked.length;
+      badge.classList.toggle('complete', domainRated === checked.length);
+    }
+  });
+}
+
+// Warn before submitting when capabilities are still unrated
+function confirmSubmission() {
+  const counts = getRatingCounts();
+  const unrated = counts.total - counts.rated;
+  if (unrated === 0) return true;
+  return confirm(
+    'You have rated ' + counts.rated + ' of ' + counts.total + ' capabilities.\n\n' +
+    unrated + (unrated === 1 ? ' capability is' : ' capabilities are') +
+    ' still at "No Capability" and will score zero.\n\nSubmit anyway?'
+  );
 }
 
 // Initialize progress indicator on page load
