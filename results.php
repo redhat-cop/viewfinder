@@ -2,9 +2,9 @@
 <html lang="en-us" class="pf-theme-dark">
   <head>
   <title>Assessment Results</title>
-  <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+  <link rel="stylesheet" href="css/jquery-ui.min.css">
+  <script src="js/jquery-3.6.0.min.js"></script>
+  <script src="js/jquery-ui-1.13.2.min.js"></script>
   <script src="js/security-utils.js"></script>
 <link rel="stylesheet" href="css/table.css">
 <link rel="stylesheet" href="css/style.css">
@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="css/results-dark.css">
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.6/d3.min.js" charset="utf-8"></script>
-<script src="https://kit.fontawesome.com/8a8c57f9cf.js" crossorigin="anonymous"></script>
+<script src="js/d3-3.5.6.min.js" charset="utf-8"></script>
+<link rel="stylesheet" href="css/fontawesome/all.min.css">
 
 <style>
   /* Dark Theme Body */
@@ -1999,7 +1999,24 @@ $(document).ready(function() {
             .css('color', safeColor);
         $('#themeOverviewIcon').empty().append(iconElement);
         $('#themeOverviewTitle').text(themeName);
-        $('#themeOverviewText').text(decoded);
+
+        // Render the overview as bullet points for readability (DOM-safe, never innerHTML with data)
+        var sentences = (decoded.match(/[^.!?]+[.!?]*\s*/g) || [decoded])
+            .map(function(s) { return s.trim(); })
+            .filter(function(s) { return s.length > 0; });
+
+        var $overview = $('#themeOverviewText').empty();
+        if (sentences.length > 1) {
+            var $ul = $('<ul>').css({ margin: '0.5rem 0 0 0', 'padding-left': '1.5rem' });
+            sentences.forEach(function(sentence) {
+                $('<li>').text(sentence)
+                    .css({ 'margin-bottom': '0.4rem', 'line-height': '1.5' })
+                    .appendTo($ul);
+            });
+            $overview.append($ul);
+        } else {
+            $overview.text(decoded);
+        }
 
         // Show content, hide placeholder
         $('#themeOverviewPlaceholder').fadeOut(200, function() {

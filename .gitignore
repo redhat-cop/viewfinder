@@ -24,9 +24,11 @@ desktop.ini
 # Backup files
 *.backup
 *.backup-*
+*.backup.*
 *.bak
 *.old
 *.orig
+*.vendor-backup
 
 # Development docs (optional)
 *-SUMMARY.md

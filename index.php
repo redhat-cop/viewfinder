@@ -7,7 +7,7 @@
   <title>Maturity Assessment</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-<link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="css/jquery-ui.min.css">
 <link rel="stylesheet" href="css/bootstrap.min.css">
 <link rel="stylesheet" href="css/brands.css" />
 <link rel="stylesheet" href="css/consent.css" />
@@ -17,11 +17,10 @@
       <link rel="stylesheet" href="css/patternfly.css" />
       <link rel="stylesheet" href="css/patternfly-addons.css" />
       
-      <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-  <script src="https://kit.fontawesome.com/8a8c57f9cf.js" crossorigin="anonymous"></script>
+      <script src="js/jquery-3.6.0.min.js"></script>
+  <script src="js/jquery-ui-1.13.2.min.js"></script>
+  <link rel="stylesheet" href="css/fontawesome/all.min.css">
   <script src="js/security-utils.js"></script>
-  <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
 
 <style>
   /* Dark Theme Body */

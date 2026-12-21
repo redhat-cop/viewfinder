@@ -6,7 +6,7 @@
   <title>Results - Digital Sovereignty Readiness Assessment</title>
 
   <!-- Reuse existing CSS from parent directory -->
-  <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="../css/jquery-ui.min.css">
   <link rel="stylesheet" href="../css/bootstrap.min.css">
   <link rel="stylesheet" href="../css/brands.css" />
   <link rel="stylesheet" href="../css/style.css" />
@@ -17,8 +17,8 @@
   <!-- DS Qualifier specific styles -->
   <link rel="stylesheet" href="css/ds-qualifier.css" />
 
-  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-  <script src="https://kit.fontawesome.com/8a8c57f9cf.js" crossorigin="anonymous"></script>
+  <script src="../js/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="../css/fontawesome/all.min.css">
 
   <style>
     body {

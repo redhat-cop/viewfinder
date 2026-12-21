@@ -82,8 +82,8 @@ if (isset($_POST['quiz_submit'])) {
     <link rel="stylesheet" href="../css/patternfly.css" />
     <link rel="stylesheet" href="../css/patternfly-addons.css" />
 
-    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-    <script src="https://kit.fontawesome.com/8a8c57f9cf.js" crossorigin="anonymous"></script>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="../css/fontawesome/all.min.css">
 
     <style>
         /* PatternFly Dark Theme Override */

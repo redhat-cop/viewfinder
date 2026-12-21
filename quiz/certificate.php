@@ -34,7 +34,7 @@ $levelColor = $levelColors[$level] ?? '#0d60f8';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certificate - <?php echo $cert_id; ?></title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/quiz-fonts.css">
     <style>
         body {
             background: #151515;

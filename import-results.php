@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="css/patternfly.css" />
   <link rel="stylesheet" href="css/patternfly-addons.css" />
 
-  <script src="https://kit.fontawesome.com/8a8c57f9cf.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/fontawesome/all.min.css">
 
   <style>
     body {

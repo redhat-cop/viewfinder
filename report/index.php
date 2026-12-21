@@ -26,12 +26,11 @@
       <link rel="stylesheet" href="css/table.css">
       <link rel="stylesheet" href="css/table2.css">
 
-      <script src="https://kit.fontawesome.com/8a8c57f9cf.js" crossorigin="anonymous"></script>
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
-      <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.6/d3.min.js" charset="utf-8"></script>
+      <link rel="stylesheet" href="../css/fontawesome/all.min.css">
+      <link rel="stylesheet" href="../css/jquery-ui.min.css">
+  <script src="../js/jquery-3.6.0.min.js"></script>
+  <script src="../js/jquery-ui-1.13.2.min.js"></script>
+  <script src="../js/d3-3.5.6.min.js" charset="utf-8"></script>
 
    </head>
    <!-- body -->
