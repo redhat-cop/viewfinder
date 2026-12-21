@@ -147,67 +147,84 @@
     align-items: center;
   }
 
-  /* Maturity Slider Styling */
-  .maturity-slider {
-    width: 100%;
-    height: 6px;
-    border-radius: 3px;
-    background: linear-gradient(to right,
-      #6a6e73 0%,
-      #6a6e73 33%,
-      #f0ab00 33%,
-      #f0ab00 66%,
-      #ec7a08 66%,
-      #ec7a08 100%);
-    outline: none;
-    -webkit-appearance: none;
-    margin: 0.5rem 0;
-    cursor: pointer;
+  /* Maturity Segmented Control (replaces the original range sliders) */
+  .segmented-control {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #444;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 0.25rem;
+    background: #151515;
   }
 
-  /* Slider thumb styling for WebKit browsers */
-  .maturity-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--slider-color, #6a6e73);
-    cursor: pointer;
-    border: 2px solid #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-    transition: all 0.2s ease;
+  /* Visually hide the radios; their labels act as the buttons */
+  .segmented-control input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
   }
 
-  .maturity-slider::-webkit-slider-thumb:hover {
-    transform: scale(1.15);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
-  }
-
-  /* Slider thumb styling for Firefox */
-  .maturity-slider::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--slider-color, #6a6e73);
-    cursor: pointer;
-    border: 2px solid #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-    transition: all 0.2s ease;
-  }
-
-  .maturity-slider::-moz-range-thumb:hover {
-    transform: scale(1.15);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
-  }
-
-  /* Slider label */
-  .slider-label {
+  .segmented-control label {
+    display: block;
     text-align: center;
-    font-size: 0.85rem;
-    margin-top: 0.5rem;
-    color: #6a6e73;
-    font-weight: 400;
+    padding: 0.55rem 0.25rem;
+    background: #1a1a1a;
+    color: #999;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin: 0;
+    border-right: 1px solid #444;
+    border-bottom: 1px solid #444;
+    transition: background 0.2s ease, color 0.2s ease;
+    user-select: none;
+    line-height: 1.2;
+  }
+
+  /* Remove outer borders on the right column and bottom row */
+  .segmented-control label:nth-of-type(2n) {
+    border-right: none;
+  }
+
+  .segmented-control label:nth-of-type(n+3) {
+    border-bottom: none;
+  }
+
+  .segmented-control label:hover {
+    background: #2a2a2a;
+    color: #ccc;
+  }
+
+  /* Checked state colours (same palette the sliders used) */
+  .segmented-control input[value="0"]:checked + label {
+    background: #6a6e73;
+    color: #fff;
+  }
+
+  .segmented-control input[value="1"]:checked + label {
+    background: #f0ab00;
+    color: #151515;
+    font-weight: 600;
+  }
+
+  .segmented-control input[value="2"]:checked + label {
+    background: #ec7a08;
+    color: #151515;
+    font-weight: 600;
+  }
+
+  .segmented-control input[value="3"]:checked + label {
+    background: #2aaa04;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Keyboard focus visibility */
+  .segmented-control input:focus-visible + label {
+    outline: 2px solid #0d60f8;
+    outline-offset: -2px;
   }
 
   /* Responsive: Adjust columns on smaller screens */
@@ -604,6 +621,28 @@ foreach($json as $key => $value) {
 	}
 }
 
+// Render the 4-state segmented control (radio button group) for one capability.
+// Replaces the original range sliders: submits the same control{qnum}-{level}=0-3
+// form fields, so scoring in results.php is unchanged.
+function renderSegmentedControl($controlId, $capabilityName) {
+	$labels = [
+		0 => 'No Capability',
+		1 => 'In Planning',
+		2 => 'In Progress',
+		3 => 'Complete'
+	];
+	$safeName = htmlspecialchars($capabilityName, ENT_QUOTES, 'UTF-8');
+	print '<div class="segmented-control" role="radiogroup" aria-label="Maturity status: ' . $safeName . '">';
+	foreach ($labels as $value => $label) {
+		$segId = $controlId . '-seg-' . $value;
+		print '<input type="radio" class="maturity-seg" name="' . $controlId . '" id="' . $segId . '" value="' . $value . '"'
+			. ($value === 0 ? ' checked' : '')
+			. ' onchange="handleSegmentChange(this)">';
+		print '<label for="' . $segId . '">' . $label . '</label>';
+	}
+	print '</div>';
+}
+
 function getControls ($area,$json) {
 $i=1;
 $qnum = $json[$area]['qnum'];
@@ -634,27 +673,17 @@ while( $i < 9) {
   if ($json[$area][$summary] != "") {
 
   $tooltipContent = htmlspecialchars($json[$area][$summary], ENT_QUOTES, 'UTF-8');
-  $itemSummary = '&nbsp; <i class="fa-solid fa-circle-info tooltip-icon" style="cursor: help;" data-tooltip="' . $tooltipContent . '"></i>';
+  $tooltipTitle = htmlspecialchars($json[$area][$i], ENT_QUOTES, 'UTF-8');
+  $itemSummary = '&nbsp; <i class="fa-solid fa-circle-info tooltip-icon" style="cursor: help;" data-title="' . $tooltipTitle . '" data-tooltip="' . $tooltipContent . '"></i>';
   } else {
     $itemSummary = "";
   }
 
-  $points = $i . "-points";
   $controlId = "control" . $qnum . "-" . $i;
 
   print '<div class="capability-slider-item">';
   print '<div class="capability-name">' . $json[$area][$i] . $itemSummary . '</div>';
-  print '<input type="range"
-         min="0"
-         max="3"
-         value="0"
-         step="1"
-         class="maturity-slider"
-         name="' . $controlId . '"
-         id="' . $controlId . '"
-         data-points="' . $json[$area][$points] . '"
-         oninput="updateSliderLabel(this)">';
-  print '<div class="slider-label" id="label-' . $controlId . '">No Capability (0)</div>';
+  renderSegmentedControl($controlId, $json[$area][$i]);
   print '</div>'. "\n";
   $i++;
 }
@@ -684,27 +713,17 @@ if ($hasSubdomains && isset($json[$area]['section_2_source'])) {
 			$summary = $j . '-summary';
 			if ($json[$subdomainKey][$summary] != "") {
 				$tooltipContent = htmlspecialchars($json[$subdomainKey][$summary], ENT_QUOTES, 'UTF-8');
-				$itemSummary = '&nbsp; <i class="fa-solid fa-circle-info tooltip-icon" style="cursor: help;" data-tooltip="' . $tooltipContent . '"></i>';
+				$tooltipTitle = htmlspecialchars($json[$subdomainKey][$j], ENT_QUOTES, 'UTF-8');
+				$itemSummary = '&nbsp; <i class="fa-solid fa-circle-info tooltip-icon" style="cursor: help;" data-title="' . $tooltipTitle . '" data-tooltip="' . $tooltipContent . '"></i>';
 			} else {
 				$itemSummary = "";
 			}
 
-			$points = $j . "-points";
 			$controlId = "control" . $subQnum . "-" . $j;
 
 			print '<div class="capability-slider-item">';
 			print '<div class="capability-name">' . $json[$subdomainKey][$j] . $itemSummary . '</div>';
-			print '<input type="range"
-				   min="0"
-				   max="3"
-				   value="0"
-				   step="1"
-				   class="maturity-slider"
-				   name="' . $controlId . '"
-				   id="' . $controlId . '"
-				   data-points="' . $json[$subdomainKey][$points] . '"
-				   oninput="updateSliderLabel(this)">';
-			print '<div class="slider-label" id="label-' . $controlId . '">No Capability (0)</div>';
+			renderSegmentedControl($controlId, $json[$subdomainKey][$j]);
 			print '</div>'. "\n";
 			$j++;
 		}
@@ -950,41 +969,20 @@ function openCity(evt, cityName) {
   evt.currentTarget.className += " active";
 }
 
-// Update slider label and visual state based on value
-function updateSliderLabel(slider) {
-  const labels = ['No Capability (0)', 'In Planning (1)', 'Work in Progress (2)', 'Fully Complete (3)'];
-  const colors = ['#6a6e73', '#f0ab00', '#ec7a08', '#2aaa04'];
-  const value = parseInt(slider.value);
-  const labelId = 'label-' + slider.id;
-  const labelElement = document.getElementById(labelId);
-
-  console.log('Updating slider:', slider.id, 'value:', value, 'labelId:', labelId);
-
-  if (labelElement) {
-    labelElement.textContent = labels[value];
-    labelElement.style.setProperty('color', colors[value], 'important');
-    labelElement.style.setProperty('font-weight', value > 0 ? '600' : '400', 'important');
-  } else {
-    console.error('Label element not found:', labelId);
-  }
-
-  // Update slider color
-  slider.style.setProperty('--slider-color', colors[value]);
-
-  // Update progress indicator
+// Handle segmented control selection
+function handleSegmentChange(radio) {
   updateProgressIndicator();
 }
 
 // Update progress counter in header
 function updateProgressIndicator() {
-  const sliders = document.querySelectorAll('.maturity-slider');
-  const totalCapabilities = sliders.length;
+  const checked = document.querySelectorAll('input.maturity-seg[type="radio"]:checked');
+  const totalCapabilities = checked.length;
 
-  // Count how many sliders have been moved from 0 (rated)
+  // Count how many capabilities are rated above "No Capability"
   let ratedCount = 0;
-  sliders.forEach(slider => {
-    const value = parseInt(slider.value);
-    if (value > 0) {
+  checked.forEach(radio => {
+    if (parseInt(radio.value) > 0) {
       ratedCount++;
     }
   });
@@ -1002,14 +1000,8 @@ function updateProgressIndicator() {
   }
 }
 
-// Initialize all sliders on page load
+// Initialize progress indicator on page load
 window.addEventListener('DOMContentLoaded', function() {
-  const sliders = document.querySelectorAll('.maturity-slider');
-  sliders.forEach(slider => {
-    updateSliderLabel(slider);
-  });
-
-  // Initialize progress indicator
   updateProgressIndicator();
 });
 </script>
@@ -1030,8 +1022,31 @@ $(document).ready(function() {
 		// Safely decode HTML entities using SecurityUtils (prevents XSS)
 		var decoded = SecurityUtils.decodeHtmlEntities(htmlContent);
 
-		// Set tooltip content as text (not HTML) and show it
-		$tooltip.text(decoded).fadeIn(200);
+		// Build tooltip content as DOM nodes only (never innerHTML with data):
+		// capability title + summary sentences rendered as bullet points
+		$tooltip.empty();
+
+		var title = $(this).attr('data-title');
+		if (title) {
+			$('<strong>').text(title).appendTo($tooltip);
+		}
+
+		// Split the summary into sentences for bullet-point display
+		var sentences = (decoded.match(/[^.!?]+[.!?]*\s*/g) || [decoded])
+			.map(function(s) { return s.trim(); })
+			.filter(function(s) { return s.length > 0; });
+
+		if (sentences.length > 1) {
+			var $ul = $('<ul>');
+			sentences.forEach(function(sentence) {
+				$('<li>').text(sentence).appendTo($ul);
+			});
+			$tooltip.append($ul);
+		} else {
+			$tooltip.append(document.createTextNode(decoded));
+		}
+
+		$tooltip.fadeIn(200);
 
 		// Position tooltip
 		var iconOffset = $(this).offset();

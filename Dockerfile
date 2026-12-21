@@ -3,8 +3,8 @@ FROM registry.access.redhat.com/ubi9/php-83:latest
 
 # Metadata
 LABEL maintainer="Maturity Assessment Tool" \
-      version="3.1.1" \
-      description="Maturity Assessment Tool - Production Ready with Landing Page, Profile Management, Secure by Design & Secure by Default Assessment, DS Readiness Assessment with PDF Export, Operation Sovereign Shield Escape Room, Digital Sovereignty Quiz, Assessment Results Export/Import, Workshop Enablement Guides (101/201), Templates Library, Security Hardened (Oct 2026)" \
+      version="3.2.0" \
+      description="Maturity Assessment Tool - Production Ready with Landing Page, Profile Management, Secure by Design & Secure by Default Assessment, DS Readiness Assessment with PDF Export, Operation Sovereign Shield Escape Room, Digital Sovereignty Quiz, Assessment Results Export/Import, Workshop Enablement Guides (101/201), Templates Library, Quantum-Safe Key Management (PQC) Assessment, Segmented Control Assessment UI, Security Hardened (Oct 2026)" \
       security.status="hardened" \
       security.scan="clean" \
       security.vulnerabilities="0"

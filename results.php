@@ -1381,7 +1381,7 @@ if ($profile === 'Security') {
                 ['domain' => 'Secure Data', 'capability' => 5, 'name' => 'Loss Prevention'],
                 ['domain' => 'Secure Data', 'capability' => 7, 'name' => 'Immutable Storage'],
                 ['domain' => 'Secure Infrastructure', 'capability' => 5, 'name' => 'Secrets Management'],
-                ['domain' => 'Secure Recovery', 'capability' => 7, 'name' => 'Advanced Key Management'],
+                ['domain' => 'Secure Recovery', 'capability' => 7, 'name' => 'Quantum-Safe Key Management'],
             ]
         ],
         'Identity & Access Management' => [

@@ -9,7 +9,7 @@ class Config {
      * Application settings
      */
     const APP_NAME = 'Viewfinder Maturity Assessment';
-    const APP_VERSION = '2.0.0';
+    const APP_VERSION = '3.2.0';
 
     /**
      * Available assessment profiles

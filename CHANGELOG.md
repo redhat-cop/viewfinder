@@ -5,6 +5,31 @@ All notable changes to the Viewfinder Maturity Assessment Tool will be documente
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-21
+
+### Assessment Content & UI Update ✨
+
+#### Added
+- **Quantum-Safe Key Management (PQC) capability** in the Security profile (`controls-Security.json`)
+  - Secure Recovery Level 7 upgraded from "Advanced Key Management" to "Quantum-Safe Key Management"
+  - Summary and recommendations cover harvest-now-decrypt-later risk, cryptographic inventory (CBOM), NIST FIPS 203/204/205 (ML-KEM, ML-DSA, SLH-DSA), hybrid TLS key exchange (e.g. X25519MLKEM768), PKI migration, and crypto-agility, aligned to NIST IR 8547 and CNSA 2.0 timelines
+- **Open source version lifecycle guidance**
+  - Dependency Management (Secure Application L1): version management strategy (pinned vs freely upgrading), EOL/EOS tracking requirements, automated EOL detection and update tooling
+  - Container Scanning (Secure Application L6): image freshness and rebuild policy, freshness enforcement, automated base image rebuilds, EOL base image retirement
+- **Segmented control assessment UI** (`index.php`)
+  - One-tap maturity status buttons (No Capability / In Planning / In Progress / Complete) replace the 0-3 range sliders
+  - Radio-based groups with keyboard accessibility, focus outlines, and the existing colour palette
+  - Shared `renderSegmentedControl()` helper covers both main domains and Digital Sovereignty sub-domains
+  - Identical form field names and 0-3 values — scoring, results, radar charts, and export/import unchanged
+
+#### Changed
+- **Capability tooltips** (`index.php`) now render as a bold capability title plus bulleted sentences, built with DOM-safe rendering (no innerHTML with data); summary data format unchanged so results and report displays are unaffected
+- **Thematic view** (`results.php`) capability reference updated to "Quantum-Safe Key Management"
+- Version metadata unified to 3.2.0 (README badge, Dockerfile label, `Config::APP_VERSION`)
+
+#### Fixed
+- Removed stray trailing `c` character in the Secure Recovery Level 7 recommendation HTML (`controls-Security.json`)
+
 ## [3.1.1] - 2026-10-20
 
 ### Security - MAJOR UPDATE ✨

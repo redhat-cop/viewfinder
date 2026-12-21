@@ -1,7 +1,7 @@
 # Viewfinder - Maturity Assessment Tool
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.1.0-brightgreen.svg)](https://github.com/redhat-cop/viewfinder/releases)
+[![Version](https://img.shields.io/badge/version-3.2.0-brightgreen.svg)](https://github.com/redhat-cop/viewfinder/releases)
 [![PHP Version](https://img.shields.io/badge/php-%3E%3D8.1-8892BF.svg)](https://www.php.net/)
 [![Container](https://img.shields.io/badge/container-quay.io-red.svg)](https://quay.io/repository/redhat-cop/viewfinder)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
@@ -38,6 +38,9 @@ This is a dynamic assessment tool designed to help organizations measure and vis
 - **Multi-Domain Evaluation**: Multiple control domains per profile (e.g., Digital Sovereignty has 5 main domains with integrated sub-pillars)
 - **5-Level Maturity Model**: ✨ Initial, Managed, Defined, Quantitatively Managed, Optimizing (industry-standard progressive framework)
 - **8 Capability Levels**: Progressive maturity scoring from 1-8 points per domain
+- **Quantum-Safe Key Management (PQC)**: ✨ Security profile assesses post-quantum cryptography readiness — cryptographic inventory, hybrid key exchange, migration to NIST FIPS 203/204/205, and crypto-agility (Secure Recovery, Level 7)
+- **Open Source Lifecycle Assessment**: ✨ Dependency Management and Container Scanning evaluate version strategy — deliberate pinning with a refresh cadence, EOL/EOS tracking, and image freshness rather than frozen legacy versions
+- **Segmented Control Ratings**: ✨ One-tap maturity status buttons (No Capability / In Planning / In Progress / Complete) replace the old sliders — mobile-friendly, keyboard accessible, same scoring model
 - **Real-time Scoring**: Dynamic calculation of maturity scores as assessments are completed
 - **Industry-Weighted Scoring**: ✨ Domain weights adjusted based on Line of Business (Finance, Healthcare, Government, etc.)
 - **Framework Mapping**: Map assessments to NIST 800-53, PCI DSS, ISO 27001, FedRAMP, NIS2, DORA, DISA STIG
@@ -953,7 +956,7 @@ viewfinder/
 ```php
 class Config {
     // Application version
-    const APP_VERSION = '2.0.0';
+    const APP_VERSION = '3.2.0';
 
     // Base path
     public static function getBasePath(): string
@@ -1213,7 +1216,25 @@ Extend `includes/ProfileExporter.php` with new export methods
 
 ## Version History
 
-### Version 3.1.0 (June 2026) ✨ LATEST
+### Version 3.2.0 (December 2026) ✨ LATEST
+- ✨ **NEW**: Quantum-Safe Key Management (PQC) capability in the Security profile
+  - Upgrades Secure Recovery Level 7 from "Advanced Key Management" to "Quantum-Safe Key Management"
+  - Covers harvest-now-decrypt-later risk, cryptographic inventory (CBOM), NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), hybrid key exchange, PKI migration, and crypto-agility
+  - Aligned to NIST IR 8547 and CNSA 2.0 migration timelines
+- ✨ **NEW**: Open source version lifecycle assessment
+  - Dependency Management (Secure Application Level 1) assesses pinned vs freely upgrading version strategy, EOL/EOS tracking, and automated update tooling
+  - Container Scanning (Secure Application Level 6) adds image freshness, rebuild cadence, and EOL base image detection
+- ✨ **NEW**: Segmented control assessment UI
+  - One-tap maturity status buttons (No Capability / In Planning / In Progress / Complete) replace the 0-3 range sliders
+  - Mobile- and workshop-friendly, keyboard accessible, colour-coded with the existing palette
+  - Identical form fields and 0-3 values — scoring, results, radar charts, and export/import unchanged
+- 🔧 **IMPROVED**: Capability tooltips now render as a bold capability title plus bulleted sentences (XSS-safe DOM rendering, no data format changes)
+
+### Version 3.1.1 (October 2026)
+- 🔒 **SECURITY**: Security hardening — 126 Snyk-reported vulnerabilities remediated (XSS prevention via SecurityUtils library, dependency updates, SAST false-positive documentation)
+- See CHANGELOG.md [3.1.1] for full details
+
+### Version 3.1.0 (June 2026)
 - ✨ **NEW**: Secure by Design & Secure by Default Assessment Profile
   - Comprehensive 7-domain security framework aligned with CISA Secure by Design principles
   - **Domain 1 - Development Security**: SDLC governance, secure coding, SAST/DAST, threat modeling
